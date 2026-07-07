@@ -1,0 +1,15 @@
+# Robots.txt for Ameeyaa Jewelery
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /checkout
+Disallow: /cart
+Disallow: /order-success
+
+# Sitemap location
+Sitemap: https://ameeyaa.com/sitemap.xml
+
+# Crawl delay (optional)
+Crawl-delay: 1

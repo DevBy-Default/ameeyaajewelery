@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand Colors */
+    --gold: 43 35% 54%;
+    --gold-light: 43 40% 65%;
+    --gold-dark: 43 30% 45%;
+    --cream: 40 33% 98%;
+    --cream-dark: 30 20% 95%;
+    --charcoal: 20 10% 20%;
+    --charcoal-light: 20 10% 35%;
+
+    /* Shadcn/UI Variables */
+    --background: 0 0% 100%;
+    --foreground: 20 10% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 20 10% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 10% 20%;
+    --primary: 43 35% 54%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 33% 98%;
+    --secondary-foreground: 20 10% 20%;
+    --muted: 40 33% 98%;
+    --muted-foreground: 20 10% 45%;
+    --accent: 40 33% 98%;
+    --accent-foreground: 20 10% 20%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 20% 90%;
+    --input: 40 20% 90%;
+    --ring: 43 35% 54%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-[hsl(var(--border))];
+  }
+
+  body {
+    @apply bg-white text-charcoal font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-gold {
+    @apply bg-[hsl(var(--gold))] text-white px-8 py-3 rounded-lg font-medium
+           transition-all duration-300 hover:bg-[hsl(var(--gold-dark))]
+           hover:shadow-lg active:scale-[0.98];
+  }
+
+  .btn-outline-gold {
+    @apply border-2 border-[hsl(var(--gold))] text-[hsl(var(--gold))] px-8 py-3
+           rounded-lg font-medium transition-all duration-300
+           hover:bg-[hsl(var(--gold))] hover:text-white active:scale-[0.98];
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  .heading-lg {
+    @apply text-4xl md:text-5xl lg:text-6xl font-heading font-medium;
+  }
+
+  .heading-md {
+    @apply text-3xl md:text-4xl font-heading font-medium;
+  }
+
+  .heading-sm {
+    @apply text-2xl md:text-3xl font-heading font-medium;
+  }
+
+  .text-gold {
+    @apply text-[hsl(var(--gold))];
+  }
+
+  .bg-cream {
+    @apply bg-[hsl(var(--cream))];
+  }
+
+  .bg-cream-dark {
+    @apply bg-[hsl(var(--cream-dark))];
+  }
+
+  .luxury-shadow {
+    @apply shadow-[0_4px_20px_-2px_rgba(200,164,77,0.15)];
+  }
+
+  .luxury-card {
+    @apply bg-white rounded-2xl p-6 shadow-[0_4px_30px_-5px_rgba(0,0,0,0.08)]
+           hover:shadow-[0_8px_40px_-5px_rgba(0,0,0,0.12)]
+           transition-all duration-500;
+  }
+
+  .gold-underline {
+    @apply relative inline-block after:content-[''] after:absolute after:bottom-0
+           after:left-0 after:w-full after:h-[2px] after:bg-[hsl(var(--gold))]
+           after:scale-x-0 after:origin-right after:transition-transform
+           after:duration-300 hover:after:scale-x-100 hover:after:origin-left;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+}
+
+@layer utilities {
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--cream));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--gold-light));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--gold));
+}
+
+/* Image zoom effect */
+.zoom-hover {
+  overflow: hidden;
+}
+
+.zoom-hover img {
+  transition: transform 0.5s ease-out;
+}
+
+.zoom-hover:hover img {
+  transform: scale(1.08);
+}
