@@ -1,4 +1,7 @@
-import { supabase } from './supabase';
+import { createSupabaseBrowserClient } from './supabase/client';
+
+const supabase = createSupabaseBrowserClient();
+
 import { Product, Category, ProductImage } from './types';
 
 // Get all categories

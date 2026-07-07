@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Package, ShoppingBag, Users, DollarSign, TrendingUp, ArrowUpRight } from 'lucide-react';
-import { supabaseAdmin } from '@/lib/supabase';
 
 interface Stats {
   totalOrders: number;
@@ -36,31 +35,22 @@ export default function AdminDashboard() {
 
   const loadDashboardData = async () => {
     try {
-      // Load statistics
-      const [ordersData, productsData, recentOrdersData] = await Promise.all([
-        supabaseAdmin.from('orders').select('total, status'),
-        supabaseAdmin.from('products').select('id', { count: 'exact', head: true }),
-        supabaseAdmin.from('orders').select('id, order_number, status, total, created_at').order('created_at', { ascending: false }).limit(5),
-      ]);
+      const res = await fetch('/api/admin/dashboard');
+      const json = await res.json();
 
-      const totalOrders = (ordersData.data || []).length;
-      const totalRevenue = (ordersData.data || []).reduce((sum, order) => sum + (order.total || 0), 0);
-      const pendingOrders = (ordersData.data || []).filter((o) => o.status === 'pending').length;
+      if (!res.ok) {
+        throw new Error(json?.error || 'Failed to load admin dashboard');
+      }
 
-      setStats({
-        totalOrders,
-        totalRevenue,
-        totalProducts: productsData.count || 0,
-        pendingOrders,
-      });
-
-      setRecentOrders(recentOrdersData.data || []);
+      setStats(json?.stats);
+      setRecentOrders(json?.recentOrders || []);
     } catch (error) {
       console.error('Failed to load dashboard data:', error);
     } finally {
       setLoading(false);
     }
   };
+
 
   const statCards = [
     {
